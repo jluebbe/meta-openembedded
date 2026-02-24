@@ -111,7 +111,7 @@ signing_import_prepare() {
     export SOFTHSM2_MOD="${STAGING_LIBDIR_NATIVE}/softhsm/libsofthsm2.so"
 
     echo "directories.tokendir = $SOFTHSM2_DIR" > "$SOFTHSM2_CONF"
-    echo "objectstore.backend = db" >> "$SOFTHSM2_CONF"
+    echo "objectstore.backend = file" >> "$SOFTHSM2_CONF"
     rm -rf "$SOFTHSM2_DIR"
     mkdir -p "$SOFTHSM2_DIR"
 
@@ -359,7 +359,7 @@ signing_prepare() {
     export SOFTHSM2_DIR="${STAGING_DIR_NATIVE}/var/lib/softhsm/tokens"
 
     echo "directories.tokendir = $SOFTHSM2_DIR" > "$SOFTHSM2_CONF"
-    echo "objectstore.backend = db" >> "$SOFTHSM2_CONF"
+    echo "objectstore.backend = file" >> "$SOFTHSM2_CONF"
 
     cat > "${OPENSSL_CONF}" <<EOF
 # Use this in order to automatically load providers.
