@@ -362,7 +362,6 @@ signing_prepare() {
     echo "objectstore.backend = file" >> "$SOFTHSM2_CONF"
 
     cat > "${OPENSSL_CONF}" <<EOF
-# Use this in order to automatically load providers.
 openssl_conf = openssl_init
 
 [openssl_init]
@@ -376,7 +375,6 @@ pkcs11 = pkcs11_sect
 activate = 1
 
 [pkcs11_sect]
-pkcs11-module-path = ${STAGING_LIBDIR_NATIVE}/softhsm/libsofthsm2.so
 pkcs11-module-quirks = no-operation-state no-deinit
 pkcs11-module-encode-provider-uri-to-pem = true
 activate = 1
